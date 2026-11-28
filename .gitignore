@@ -1,0 +1,23 @@
+.DS_Store
+/.build
+/Build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.netrc
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Generated & installed artifacts
+node_modules/
+Assets/css/tailwind.css
+Sources/App/Config/GeneratedEnv.swift
+
+# Keep directory placeholders
+!**/.gitkeep

@@ -1,0 +1,6 @@
+.build/
+Build/
+node_modules/
+Assets/css/tailwind.css
+Package.resolved
+Sources/App/Config/GeneratedEnv.swift

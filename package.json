@@ -1,0 +1,48 @@
+{
+  "name": "ignite_template",
+  "version": "1.0.0",
+  "description": "Production-ready Ignite & Tailwind CSS v4 starter template",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/sync-env.mjs && npm run css:build && node scripts/run-swift.mjs run -c release App",
+    "preview": "node scripts/preview.mjs",
+    "css:build": "npx @tailwindcss/cli -i ./src/styles/global.css -o ./Assets/css/tailwind.css --minify",
+    "type-check": "node scripts/run-swift.mjs build",
+    "lint": "swiftlint lint --strict",
+    "format": "swift format format -i -r Sources Package.swift && npx prettier --write .",
+    "prepare": "husky",
+    "test": "node scripts/run-swift.mjs test"
+  },
+  "keywords": [
+    "ignite",
+    "swift",
+    "tailwindcss",
+    "static-site-generator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@tailwindcss/cli": "^4.3.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "lint-staged": {
+    "*.swift": [
+      "swiftlint lint --strict",
+      "swift format format -i"
+    ],
+    "*.{json,css,md,mjs}": [
+      "prettier --write"
+    ]
+  }
+}
